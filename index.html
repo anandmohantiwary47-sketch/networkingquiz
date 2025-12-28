@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Networking Quiz</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .quiz-box {
+        background: #fff;
+        padding: 20px;
+        width: 400px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+        text-align: center;
+    }
+    .option {
+        background: #eee;
+        padding: 10px;
+        margin: 8px 0;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .option:hover {
+        background: #ddd;
+    }
+    .correct {
+        background: green !important;
+        color: white;
+    }
+    .wrong {
+        background: red !important;
+        color: white;
+    }
+    .buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+    button {
+        padding: 8px 15px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+</style>
+</head>
+
+<body>
+<div class="quiz-box">
+    <h2 id="question">Question</h2>
+    <div id="options"></div>
+
+    <div class="buttons">
+        <button onclick="nextQuestion()">Next</button>
+        <button onclick="skipQuestion()">Skip</button>
+    </div>
+</div>
+
+<script>
+const quiz = [
+ {q:"What does LAN stand for?", o:["Large Area Network","Local Area Network","Long Area Network","Light Area Network"], a:1},
+ {q:"Which device connects networks together?", o:["Hub","Switch","Router","Repeater"], a:2},
+ {q:"What is the full form of WAN?", o:["Wide Area Network","Wireless Area Network","World Area Network","Web Area Network"], a:0},
+ {q:"Which cable is used for networking?", o:["HDMI","USB","Ethernet","VGA"], a:2},
+ {q:"IP address version used most commonly?", o:["IPv2","IPv4","IPv6","IPv1"], a:1},
+ {q:"Which is a networking device?", o:["Printer","Scanner","Router","Monitor"], a:2},
+ {q:"Which protocol is used for web pages?", o:["FTP","SMTP","HTTP","TCP"], a:2},
+ {q:"Which topology uses a central device?", o:["Bus","Ring","Star","Mesh"], a:2},
+ {q:"Which network covers a city?", o:["LAN","MAN","WAN","PAN"], a:1},
+ {q:"What does NIC stand for?", o:["Network Interface Card","New Internet Card","Network Internet Cable","None"], a:0},
+ {q:"Which is wireless technology?", o:["Ethernet","Fiber","Bluetooth","Coaxial"], a:2},
+ {q:"Which protocol sends email?", o:["HTTP","SMTP","FTP","POP"], a:1},
+ {q:"Which topology is circular?", o:["Star","Ring","Bus","Mesh"], a:1},
+ {q:"What is a firewall used for?", o:["Speed","Security","Storage","Backup"], a:1},
+ {q:"Which device boosts signal?", o:["Router","Repeater","Hub","Switch"], a:1},
+ {q:"What does WWW stand for?", o:["World Web Wide","Wide World Web","World Wide Web","Web World Wide"], a:2},
+ {q:"Which protocol transfers files?", o:["FTP","SMTP","HTTP","IP"], a:0},
+ {q:"Which cable uses light signals?", o:["UTP","Coaxial","Fiber Optic","Copper"], a:2},
+ {q:"Which network is smallest?", o:["LAN","WAN","PAN","MAN"], a:2},
+ {q:"Which device connects computers in LAN?", o:["Router","Switch","Modem","Firewall"], a:1}
+];
+
+let index = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+    document.getElementById("question").innerText = quiz[index].q;
+    let optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    quiz[index].o.forEach((opt, i) => {
+        let div = document.createElement("div");
+        div.className = "option";
+        div.innerText = opt;
+        div.onclick = () => checkAnswer(div, i);
+        optionsDiv.appendChild(div);
+    });
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    let correct = quiz[index].a;
+    let options = document.getElementsByClassName("option");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+    } else {
+        element.classList.add("wrong");
+        options[correct].classList.add("correct");
+    }
+}
+
+function nextQuestion() {
+    if (index < quiz.length - 1) {
+        index++;
+        loadQuestion();
+    } else {
+        alert("Quiz Completed!");
+    }
+}
+
+function skipQuestion() {
+    nextQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
